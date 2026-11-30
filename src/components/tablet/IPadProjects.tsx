@@ -414,23 +414,25 @@ export default function IPadProjects({ theme }: IPadProjectsProps) {
                   >
                     {t('close')}
                   </button>
-                  <a
-                    href={socialLinks.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={
-                      selectedProject.liveUrl
-                        ? `px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition active:scale-95 ${
-                            isDark
-                              ? 'bg-white/10 hover:bg-white/15 text-white'
-                              : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800'
-                          }`
-                        : 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0066CC] hover:bg-[#0055B3] text-white flex items-center gap-1.5 shadow-sm transition active:scale-95'
-                    }
-                  >
-                    <ArrowUpRightSymbol className="w-3.5 h-3.5" />
-                    {t('openGithub')}
-                  </a>
+                  {!selectedProject.isFreelance && selectedProject.githubUrl !== null && (
+                    <a
+                      href={selectedProject.githubUrl ?? socialLinks.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        selectedProject.liveUrl
+                          ? `px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition active:scale-95 ${
+                              isDark
+                                ? 'bg-white/10 hover:bg-white/15 text-white'
+                                : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800'
+                            }`
+                          : 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0066CC] hover:bg-[#0055B3] text-white flex items-center gap-1.5 shadow-sm transition active:scale-95'
+                      }
+                    >
+                      <ArrowUpRightSymbol className="w-3.5 h-3.5" />
+                      {t('openGithub')}
+                    </a>
+                  )}
                   {selectedProject.liveUrl && (
                     <a
                       href={selectedProject.liveUrl}

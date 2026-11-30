@@ -171,8 +171,9 @@
       }
     },
     "projects": {
-      "get": "GET",
-      "visit": "OPEN",
+      "visitSite": "Visit site",
+      "sourceCode": "Source code",
+      "technologies": "Technologies",
       "categories": {
         "ai": "Artificial Intelligence",
         "ml": "Machine Learning",
