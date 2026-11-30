@@ -374,16 +374,18 @@ export function ProjectsWindow({ theme = 'dark', spotlightQuery }: ProjectsWindo
                       <span className="text-[11px] font-medium opacity-65">
                         {tDesktop('viewDetails')}
                       </span>
-                      <a
-                        href={project.liveUrl ?? socialLinks.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#007AFF] hover:underline"
-                      >
-                        <span>{project.liveUrl ? tDesktop('visitSite') : tDesktop('viewCode')}</span>
-                        <ArrowUpRightSymbol className="w-3 h-3" />
-                      </a>
+                      {(project.liveUrl || (!project.isFreelance && project.githubUrl !== null)) && (
+                        <a
+                          href={project.liveUrl ?? project.githubUrl ?? socialLinks.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#007AFF] hover:underline"
+                        >
+                          <span>{project.liveUrl ? tDesktop('visitSite') : tDesktop('viewCode')}</span>
+                          <ArrowUpRightSymbol className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -505,23 +507,25 @@ export function ProjectsWindow({ theme = 'dark', spotlightQuery }: ProjectsWindo
                     >
                       {tCommon('close')}
                     </button>
-                    <a
-                      href={socialLinks.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={
-                        activeProject.liveUrl
-                          ? `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                              isDark
-                                ? 'bg-white/[0.08] hover:bg-white/[0.15] text-white/90'
-                                : 'bg-black/[0.06] hover:bg-black/[0.1] text-gray-800'
-                            }`
-                          : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0066CC] hover:bg-[#0055B3] text-white text-xs font-semibold transition-colors'
-                      }
-                    >
-                      <span>{tDesktop('viewCode')}</span>
-                      <ArrowUpRightSymbol className="w-3.5 h-3.5" />
-                    </a>
+                    {!activeProject.isFreelance && activeProject.githubUrl !== null && (
+                      <a
+                        href={activeProject.githubUrl ?? socialLinks.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={
+                          activeProject.liveUrl
+                            ? `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                                isDark
+                                  ? 'bg-white/[0.08] hover:bg-white/[0.15] text-white/90'
+                                  : 'bg-black/[0.06] hover:bg-black/[0.1] text-gray-800'
+                              }`
+                            : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0066CC] hover:bg-[#0055B3] text-white text-xs font-semibold transition-colors'
+                        }
+                      >
+                        <span>{tDesktop('viewCode')}</span>
+                        <ArrowUpRightSymbol className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                     {activeProject.liveUrl && (
                       <a
                         href={activeProject.liveUrl}

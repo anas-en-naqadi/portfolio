@@ -131,9 +131,58 @@ export interface PortfolioProject {
   image: string
   isFreelance?: boolean
   liveUrl?: string
+  githubUrl?: string | null
 }
 
 export const projects: PortfolioProject[] = [
+  {
+    title: "Avocat.ai — Assistant juridique RAG",
+    description: "Assistant de recherche dans les textes juridiques marocains d’Adala et du Secrétariat général du gouvernement. L’interface Streamlit accepte les questions en arabe ou en darija. Le pipeline combine recherche vectorielle, BM25 et reclassement des résultats. Il cite les passages utilisés et peut s’abstenir si les sources sont insuffisantes.",
+    technologies: ["Python", "Streamlit", "ChromaDB", "BM25", "BGE-M3", "Tesseract OCR", "Groq"],
+    type: "ai",
+    githubUrl: null,
+    image: "/images/projects/avocat_ai.webp"
+  },
+  {
+    title: "Détection de fraude en temps réel",
+    description: "Démonstrateur MLOps de détection de fraude à la carte bancaire. Le pipeline traite les transactions en continu, sert un modèle versionné avec MLflow et suit la dérive des données dans un tableau de bord Streamlit.",
+    technologies: ["Python", "Kafka / Redpanda", "MLflow", "Streamlit", "SQLite"],
+    type: "ai",
+    githubUrl: `${socialLinks.github}/real-time-credit-card-fraud-detection`,
+    image: "/images/projects/real_time_fraud_detection.webp"
+  },
+  {
+    title: "SmartChargeCampus",
+    description: "Application de réservation de ports de recharge sur un campus. Les étudiants consultent les stations et réservent un port. L’administration gère les stations et les réservations, et consulte les statistiques d’utilisation.",
+    technologies: ["Laravel", "Vue.js", "MySQL", "Sanctum", "Tailwind CSS"],
+    type: "web",
+    githubUrl: `${socialLinks.github}/SmartChargeCampus`,
+    image: "/images/projects/smart_charge_campus.webp"
+  },
+  {
+    title: "Qoralink.ma",
+    description: "Boutique en ligne de matériel informatique reconditionné, construite sur WooCommerce. Le thème enfant WoodMart intègre des blocs Gutenberg sur mesure pour le catalogue, les promotions et la mise en avant des produits.",
+    technologies: ["WordPress", "WooCommerce", "Gutenberg", "PHP", "SCSS"],
+    type: "web",
+    isFreelance: true,
+    image: "/images/projects/qoralink_ma.webp"
+  },
+  {
+    title: "MAHALI — Gestion commerciale",
+    description: "Application de gestion commerciale qui réunit le suivi des stocks, des achats, des ventes, des dépenses et des factures. Le tableau de bord centralise les indicateurs et des alertes signalent les niveaux de stock bas.",
+    technologies: ["Laravel", "Vue.js", "Chart.js", "Tailwind CSS"],
+    type: "web",
+    githubUrl: `${socialLinks.github}/MAHALI`,
+    image: "/images/projects/mahali.webp"
+  },
+  {
+    title: "Project Manager — Gestion de projets",
+    description: "Application de suivi de projets avec gestion des tâches et des employés, profils utilisateurs et tableau de bord pour visualiser l’avancement du travail.",
+    technologies: ["Laravel", "React", "Tailwind CSS"],
+    type: "web",
+    githubUrl: `${socialLinks.github}/Project_Manager`,
+    image: "/images/projects/project_manager.webp"
+  },
   {
     title: "GAP-TECH — Aides Gouvernementales & Financement",
     description: "Site vitrine haute conversion pour une firme canadienne (Laval, Québec) spécialisée en aides gouvernementales, subventions, financement adapté et innovation technologique : 5 piliers thématiques, navigation sticky avec barre de progression dynamique, pré-sélection intelligente du formulaire Web3Forms et SEO structuré JSON-LD.",
@@ -165,6 +214,7 @@ export const projects: PortfolioProject[] = [
     technologies: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript"],
     type: "mobile",
     isFreelance: true,
+    liveUrl: "https://3ommy.com",
     image: "/images/projects/3ommy_pool_rental.webp"
   },
   {
@@ -362,6 +412,54 @@ const englishData = {
   ],
   projects: [
     {
+      title: 'Avocat.ai — Legal RAG Assistant',
+      description: 'A research assistant for Moroccan legal texts from Adala and the General Secretariat of the Government. The Streamlit interface accepts questions in Arabic or Darija. The pipeline combines vector search, BM25, and reranking. It cites the passages it uses and can abstain when the sources are insufficient.',
+      technologies: ['Python', 'Streamlit', 'ChromaDB', 'BM25', 'BGE-M3', 'Tesseract OCR', 'Groq'],
+      type: 'ai',
+      githubUrl: null,
+      image: '/images/projects/avocat_ai.webp',
+    },
+    {
+      title: 'Real-Time Fraud Detection',
+      description: 'An MLOps demonstration for detecting credit card fraud. The pipeline processes streaming transactions, serves a model versioned with MLflow, and tracks data drift in a Streamlit dashboard.',
+      technologies: ['Python', 'Kafka / Redpanda', 'MLflow', 'Streamlit', 'SQLite'],
+      type: 'ai',
+      githubUrl: `${socialLinks.github}/real-time-credit-card-fraud-detection`,
+      image: '/images/projects/real_time_fraud_detection.webp',
+    },
+    {
+      title: 'SmartChargeCampus',
+      description: 'A campus charging port reservation app. Students browse stations and book a port. Administrators manage stations and reservations and review usage statistics.',
+      technologies: ['Laravel', 'Vue.js', 'MySQL', 'Sanctum', 'Tailwind CSS'],
+      type: 'web',
+      githubUrl: `${socialLinks.github}/SmartChargeCampus`,
+      image: '/images/projects/smart_charge_campus.webp',
+    },
+    {
+      title: 'Qoralink.ma',
+      description: 'A WooCommerce storefront for refurbished computers and accessories. A WoodMart child theme uses custom Gutenberg blocks for the catalog, promotions, and featured products.',
+      technologies: ['WordPress', 'WooCommerce', 'Gutenberg', 'PHP', 'SCSS'],
+      type: 'web',
+      isFreelance: true,
+      image: '/images/projects/qoralink_ma.webp',
+    },
+    {
+      title: 'MAHALI — Retail Management',
+      description: 'A retail management application for inventory, purchasing, sales, expenses, and invoicing. A dashboard brings key metrics together, and alerts flag low stock.',
+      technologies: ['Laravel', 'Vue.js', 'Chart.js', 'Tailwind CSS'],
+      type: 'web',
+      githubUrl: `${socialLinks.github}/MAHALI`,
+      image: '/images/projects/mahali.webp',
+    },
+    {
+      title: 'Project Manager',
+      description: 'A project tracking application with task and employee management, user profiles, and a dashboard for following work in progress.',
+      technologies: ['Laravel', 'React', 'Tailwind CSS'],
+      type: 'web',
+      githubUrl: `${socialLinks.github}/Project_Manager`,
+      image: '/images/projects/project_manager.webp',
+    },
+    {
       title: 'GAP-TECH — Government Grants & Tech Financing',
       description: 'High-conversion corporate landing page for a Canadian consulting firm (Laval, Québec) specializing in government grants, tailored financing, and tech innovation — featuring 5 color-coded service pillars, sticky scroll-spy progress navigation, smart CTA form pre-selection, serverless Web3Forms lead capture, and Schema.org JSON-LD SEO.',
       technologies: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'Web3Forms', 'SEO'],
@@ -392,6 +490,7 @@ const englishData = {
       technologies: ['React Native', 'Expo', 'Supabase', 'PostgreSQL', 'TypeScript'],
       type: 'mobile',
       isFreelance: true,
+      liveUrl: 'https://3ommy.com',
       image: '/images/projects/3ommy_pool_rental.webp',
     },
     {
